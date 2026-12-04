@@ -36,7 +36,7 @@ body{
   width: 70%;
   display: block;
   position: absolute;
-  left: 0;
+  left: -12%;
   top: 60%;
    z-index: 3;
 }
@@ -56,7 +56,7 @@ body{
   width: 15%;
   display: none;
   position: absolute;
-  left: 29%;
+  left: 17%;
   //top: 550px;
   top: 62%;
   z-index:2;
@@ -348,6 +348,8 @@ img {
 </style>
 
   <script src="assets/js/lang.js"></script>
+  <link rel="stylesheet" href="assets/css/gwbi-theme.css"><!-- GWBI design system; remove to restore the old look -->
+  <link rel="stylesheet" href="assets/css/mantra-scroll.css">
 </head>
 <body>
 <img src="./assets/img/cloud.jpg" id= "test" width="100%" height="auto">
@@ -356,11 +358,11 @@ img {
 	<div class="accordion" id="flowSteps">
 		<div class="card">
 			<div class="card-header">
-				<button class="step-toggle" type="button" data-toggle="collapse" data-target="#flowGuide">
+				<h2 class="step-toggle step-title"><!-- always open: no collapse toggle -->
 					<span data-lang="en">How to draw a lot</span><span data-lang="zh">求签步骤</span>
-				</button>
+				</h2>
 			</div>
-			<div id="flowGuide" class="collapse show" data-parent="#flowSteps">
+			<div id="flowGuide">
 				<div class="card-body">
 					<ol class="step-list">
 						<li>
@@ -413,11 +415,22 @@ img {
 		<!--<h5>求签数据</h5>-->
 	</div>
    <div class="imageLeft">
-	  <img src="./assets/img/qian-tong.png" id="item" ontouchstart="touchstart()" onmousedown="mousedown()">
+	  <img src="./assets/img/qian-tong.png?v=2" id="item" ontouchstart="touchstart()" onmousedown="mousedown()">
    </div>
    <div class="imageCentre">
-	  <img src="./assets/img/GuanYinPink1-clean.jpg">
+	  <img src="./assets/img/GuanYinWood.jpg">
    </div>
+   <div class="mantra-layer">
+	  <div class="mantra-scroll">
+		 <div class="mantra-paper">
+			<p class="mantra-text">
+			   <span data-lang="en"><span class="mantra-col" data-split="words">Homage to the Great Compassionate Guanyin Bodhisattva</span></span>
+			   <span data-lang="zh"><span class="mantra-col">南无大慈大悲观世音菩萨</span></span>
+			</p>
+		 </div>
+	  </div>
+   </div>
+   <script src="assets/js/mantra-scroll.js"></script>
    <div class="qian-container" >
 	  <img src="./assets/img/qian/qian1.png" id="qian1" class="qian">
 	  <img src="./assets/img/qian/qian2.png" id="qian2" class="qian">
@@ -762,7 +775,7 @@ img {
 	qianChosen = qian + random_num;
 	console.log(qianChosen);
 	console.log("random number",  random_num);
-	document.getElementById(qianChosen).style.left= "29%";
+	document.getElementById(qianChosen).style.left= "17%";
 	document.getElementById(qianChosen).style.top= "62%";
 
 	var y=document.getElementById(qianChosen).offsetTop;
