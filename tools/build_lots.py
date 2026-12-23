@@ -243,7 +243,7 @@ def lot_page(lot):
     en_sheet = sheet(
         "en", n,
         '<div class="banner-en"><span>Goddess Of Mercy Divine Lots</span></div>',
-        f'<span>Lot: <b>{n}</b></span><span class="gap"></span><span>Prophesy: <b>{escape(en["grade"])}</b></span>',
+        f'<span>Lot: <b>{n}</b></span><span class="gap"></span><span>Prophecy: <b>{escape(en["grade"])}</b></span>',
         [
             ("Lot Verse", f'<div class="verse">{lines(en["verse"])}</div>'),
             ("Interpret&shy;ation", lines(en["interpretation"])),
