@@ -122,13 +122,9 @@ img {
   text-align: center;
 }
 
-.counter-box{
-  position: absolute;
-  font-size: 200%;  
-  color: white;
-  top: 0px;
-  left: 5%;
-  z-index:99;
+.page-footer {
+  padding: 16px;
+  text-align: center;
 }
 
 #test{
@@ -348,6 +344,7 @@ img {
 </style>
 
   <script src="assets/js/lang.js"></script>
+  <script src="assets/js/scroll-top.js"></script>
   <link rel="stylesheet" href="assets/css/gwbi-theme.css"><!-- GWBI design system; remove to restore the old look -->
   <link rel="stylesheet" href="assets/css/mantra-scroll.css">
 </head>
@@ -378,7 +375,7 @@ img {
 							<div>
 								<strong><span data-lang="en">State your question</span><span data-lang="zh">说明事项</span></strong>
 								<span data-lang="en">Confess sincerely to Guanyin Bodhisattva, stating clearly the question you wish to ask: “I, Disciple ... wish to ask for the compassionate guidance of Avalokiteshvara (state the matter)”</span>
-								<span data-lang="zh">诚心地向观音菩萨启白，明确地提出您的问题：<br>弟子。。。有一件事想请求观世音菩萨的慈悲引导「说明事项」</span>
+								<span data-lang="zh">诚心地向观音菩萨禀白，明确地提出您的问题；<br>弟子。。。有一件事想请求观世音菩萨的慈悲引导「说明事项」</span>
 								<div class="sub-accordion">
 									<button class="sub-toggle collapsed" type="button" data-toggle="collapse" data-target="#questionTips">
 										<span data-lang="en">Ask specific questions to get better results</span><span data-lang="zh">问题越具体，指引越明确</span>
@@ -397,8 +394,8 @@ img {
 							<span class="step-num">3</span>
 							<div>
 								<strong><span data-lang="en">Draw your lot</span><span data-lang="zh">求签</span></strong>
-								<span data-lang="en">Shake or click on the divination flask.</span>
-								<span data-lang="zh">摇动或单击签桶。</span>
+								<span data-lang="en">Shake or click on the divination flask. Once your lot appears, you can also click on the lot number to go straight to its explanation.</span>
+								<span data-lang="zh">摇动或单击签桶。签出现后，也可直接点击签号查看解签。</span>
 							</div>
 						</li>
 					</ol>
@@ -411,9 +408,6 @@ img {
 	</div>
 </aside>
 <div class="imageBanner" id="imgBanner" >
-	<div class="counter-box"> <span class="counter" id="counterValue">0</span>
-		<!--<h5>求签数据</h5>-->
-	</div>
    <div class="imageLeft">
 	  <img src="./assets/img/qian-tong.png?v=2" id="item" ontouchstart="touchstart()" onmousedown="mousedown()">
    </div>
@@ -546,6 +540,16 @@ img {
 </div>
 </div>
 
+<!-- Phones and tablets: shown once a lot is drawn, while the button below is off screen -->
+<button type="button" class="swipe-hint" id="swipeHint" hidden>
+	<svg class="chevrons-up" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></svg>
+	<span data-lang="en">Swipe up to interpret lot no. <b class="hint-num"></b></span><span data-lang="zh">向上滑动，解第 <b class="hint-num"></b> 签</span>
+</button>
+
+<footer class="page-footer">
+	<span data-lang="en">Total lots drawn: </span><span data-lang="zh">求签总数：</span><span class="counter" id="counterValue">0</span>
+</footer>
+
 
 <script>
     var random_num = Math.floor((Math.random() * 100) + 1);
@@ -585,12 +589,12 @@ img {
 	
 	function touchstart(){
 		console.log("touch start");
-		playSound();
+		if (flowState === "ready") playSound();
 	}
 	
 	function mousedown(){
 		console.log("mouse down");
-		playSound();
+		if (flowState === "ready") playSound();
 	}
 	
 
@@ -620,7 +624,7 @@ img {
 		} else if (flowState === "drawn") {
 			setCta("Interpret lot no. " + random_num, "解第 " + random_num + " 签");
 		} else {
-			setCta("Shake the flask", "摇签");
+			setCta("Draw Your Lot", "摇签");
 		}
 	}
 
@@ -632,6 +636,7 @@ img {
 	function flowDrawn() {
 		flowState = "drawn";
 		updateFlow();
+		updateHint();
 	}
 
 	function drawLot() {
@@ -661,9 +666,33 @@ img {
 	// The drawn stick links to its lot too
 	$(".qian").on("click", openLot);
 
+	// Once a lot is out, the flask no longer shakes; tapping it opens the lot (its image overlaps the stick)
+	$("#item").on("click", function () {
+		if (flowState === "drawn") openLot();
+	});
+
+	// Swipe-up hint: visible while a drawn lot's button is off screen
+	var ctaInView = false;
+
+	function updateHint() {
+		$(".hint-num").text(random_num);
+		$("#swipeHint").prop("hidden", flowState !== "drawn" || ctaInView);
+	}
+
+	new IntersectionObserver(function (entries) {
+		ctaInView = entries[entries.length - 1].isIntersecting;
+		updateHint();
+	}, { threshold: 0.5 }).observe(document.getElementById("flowCta"));
+
+	$("#swipeHint").on("click", function () {
+		document.getElementById("flowCta").scrollIntoView({ behavior: "smooth", block: "center" });
+	});
+
 	updateFlow();
 
     function dragStart(e) {
+	 // One draw per visit: ignore touches while shaking or once the lot is out
+	 if (flowState !== "ready") return;
 	 console.log("drag start")
 	 document.getElementById(qian+random_num).style.display = "none";
 	 flowShaking();
@@ -685,6 +714,8 @@ img {
     }
 
     function dragEnd(e) {
+	    // Phones send mouse events after a tap; only the press that started the draw may end it
+	    if (e && !active) return;
 	    console.log("drag end")
 		active = false;
 
