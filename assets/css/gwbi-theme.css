@@ -376,5 +376,21 @@ body .page-footer { font-size: 0.875rem; color: var(--gwbi-stone-600); }
     line-height: 1.4;
     color: var(--gwbi-gold-deep);
   }
+  /* Start screen: right below the statue; sticks to the bottom edge when the statue fills the screen.
+     It hops straight up twice, then rests, to draw the eye down to the steps. */
+  body .swipe-hint-start:not([hidden]) {
+    position: sticky;
+    left: auto;
+    order: 1;                              /* after the statue, before the steps */
+    align-self: center;
+    transform: none;
+    animation: swipe-hint-hop 2.8s ease-in-out 0.8s infinite;
+  }
+  @keyframes swipe-hint-hop {
+    0%, 16%, 32%, 100% { transform: none; }
+    8% { transform: translateY(-12px); }
+    24% { transform: translateY(-7px); }
+  }
+  @media (prefers-reduced-motion: reduce) { body .swipe-hint-start:not([hidden]) { animation: none; } }
   body .page-footer { background: #231610; color: var(--gwbi-paper); }   /* carries on the dark ground above */
 }

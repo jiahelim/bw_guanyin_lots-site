@@ -345,7 +345,7 @@ img {
 
   <script src="assets/js/lang.js"></script>
   <script src="assets/js/scroll-top.js"></script>
-  <link rel="stylesheet" href="assets/css/gwbi-theme.css"><!-- GWBI design system; remove to restore the old look -->
+  <link rel="stylesheet" href="assets/css/gwbi-theme.css?v=4"><!-- GWBI design system; remove to restore the old look -->
   <link rel="stylesheet" href="assets/css/mantra-scroll.css">
 </head>
 <body>
@@ -538,6 +538,11 @@ img {
    </div>
 
 </div>
+<!-- Phones and tablets: sits right below the statue at the start, pointing to the steps underneath -->
+<button type="button" class="swipe-hint swipe-hint-start" id="startHint">
+	<svg class="chevrons-up" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></svg>
+	<span data-lang="en">Swipe up</span><span data-lang="zh">向上滑动</span>
+</button>
 </div>
 
 <!-- Phones and tablets: shown once a lot is drawn, while the button below is off screen -->
@@ -630,6 +635,7 @@ img {
 
 	function flowShaking() {
 		flowState = "shaking";
+		$("#startHint").prop("hidden", true);
 		updateFlow();
 	}
 
@@ -686,6 +692,10 @@ img {
 
 	$("#swipeHint").on("click", function () {
 		document.getElementById("flowCta").scrollIntoView({ behavior: "smooth", block: "center" });
+	});
+
+	$("#startHint").on("click", function () {
+		document.getElementById("flowSteps").scrollIntoView({ behavior: "smooth", block: "start" });
 	});
 
 	updateFlow();
