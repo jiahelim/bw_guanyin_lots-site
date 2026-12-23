@@ -227,8 +227,8 @@ a { color: var(--gwbi-gold-deep); }
 /* Monastery logo, then 观音签 with the English name underneath (both images cut from the statue artwork) */
 .brand { display: inline-flex; align-items: center; gap: 14px; text-align: center; line-height: 1; }
 .brand img { display: block; width: 160px; height: auto; }
-/* English: the characters stretch to exactly the width of the line below them */
-html[lang="en"] .brand-name img { width: 0; min-width: 100%; }
+/* The characters stretch to exactly the width of the line below them */
+.brand-name img { width: 0; min-width: 100%; }
 .brand .brand-logo { width: 70px; }
 .brand-sub { display: block; margin-top: 6px; font-size: 1.125rem; font-weight: var(--gwbi-weight-regular); letter-spacing: 0; white-space: nowrap; color: var(--gwbi-gold-deep); }
 
