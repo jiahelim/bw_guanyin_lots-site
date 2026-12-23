@@ -156,6 +156,7 @@ a { color: var(--red); }
 .items .k::after { content: "："; }
 .sheet-en .items { columns: 2 190px; column-gap: 24px; }
 .sheet-en .items li { break-inside: avoid; }
+.sheet-en .items .k { font-weight: 700; }
 .sheet-en .items .k::after { content: ": "; white-space: pre; }
 
 /* 5. Page number */
